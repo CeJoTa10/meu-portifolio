@@ -421,12 +421,261 @@ const drawFitted = (ctx, image, width, height, fit) => {
   ctx.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
 };
 
-const paintFace = (canvas, image, color, fit) => {
+const drawWrappedText = (ctx, text, x, y, maxWidth, lineHeight) => {
+  const words = text.split(' ');
+  let line = '';
+  let currentY = y;
+
+  for (let n = 0; n < words.length; n++) {
+    const testLine = line + words[n] + ' ';
+    const metrics = ctx.measureText(testLine);
+    if (metrics.width > maxWidth && n > 0) {
+      ctx.fillText(line.trim(), x, currentY);
+      line = words[n] + ' ';
+      currentY += lineHeight;
+    } else {
+      line = testLine;
+    }
+  }
+  ctx.fillText(line.trim(), x, currentY);
+  return currentY + lineHeight;
+};
+
+const drawTopicBadge = (ctx, cx, cy, type) => {
+  const radius = 34;
+
+  // Círculo de fundo e borda luminosa roxa
+  ctx.save();
+  ctx.fillStyle = 'rgba(139, 92, 246, 0.22)';
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(192, 132, 252, 0.75)';
+  ctx.lineWidth = 3.5;
+  ctx.stroke();
+
+  // Desenho do ícone interno
+  ctx.strokeStyle = '#e9d5ff';
+  ctx.fillStyle = '#e9d5ff';
+  ctx.lineWidth = 3.5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  if (type === 'code') {
+    // Ícone </> (Desenvolvimento & Linguagens)
+    ctx.beginPath();
+    ctx.moveTo(cx - 10, cy - 9);
+    ctx.lineTo(cx - 19, cy);
+    ctx.lineTo(cx - 10, cy + 9);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(cx + 10, cy - 9);
+    ctx.lineTo(cx + 19, cy);
+    ctx.lineTo(cx + 10, cy + 9);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(cx + 4, cy - 12);
+    ctx.lineTo(cx - 4, cy + 12);
+    ctx.stroke();
+  } else if (type === 'network') {
+    // Ícone de Rede / Topologia (Infraestrutura & Suporte)
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 11);
+    ctx.lineTo(cx, cy);
+    ctx.moveTo(cx - 13, cy);
+    ctx.lineTo(cx + 13, cy);
+    ctx.moveTo(cx - 13, cy);
+    ctx.lineTo(cx - 13, cy + 10);
+    ctx.moveTo(cx + 13, cy);
+    ctx.lineTo(cx + 13, cy + 10);
+    ctx.stroke();
+
+    // Nós da rede
+    ctx.beginPath();
+    ctx.arc(cx, cy - 13, 4.5, 0, Math.PI * 2);
+    ctx.arc(cx - 13, cy + 12, 4.5, 0, Math.PI * 2);
+    ctx.arc(cx + 13, cy + 12, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (type === 'tools') {
+    // Ícone de Ferramentas / Terminal (Ferramentas & Softwares)
+    ctx.strokeRect(cx - 16, cy - 13, 32, 26);
+    ctx.beginPath();
+    ctx.moveTo(cx - 16, cy - 5);
+    ctx.lineTo(cx + 16, cy - 5);
+    ctx.stroke();
+
+    // Seta >_
+    ctx.beginPath();
+    ctx.moveTo(cx - 9, cy + 1);
+    ctx.lineTo(cx - 4, cy + 4.5);
+    ctx.lineTo(cx - 9, cy + 8);
+    ctx.moveTo(cx, cy + 8);
+    ctx.lineTo(cx + 8, cy + 8);
+    ctx.stroke();
+  }
+  ctx.restore();
+};
+
+const paintFace = (canvas, image, color, fit, isBack = false) => {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+
+  // Fundo base
   ctx.fillStyle = toCss(color);
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  if (image) drawFitted(ctx, image, canvas.width, canvas.height, fit);
+
+  if (!isBack) {
+    // === FRENTE: Foto + Credencial ===
+    if (image) {
+      drawFitted(ctx, image, canvas.width, canvas.height, fit);
+    }
+
+    // Degradê escuro na parte inferior para leitura do texto
+    const grad = ctx.createLinearGradient(0, canvas.height * 0.45, 0, canvas.height);
+    grad.addColorStop(0, 'rgba(2, 6, 23, 0)');
+    grad.addColorStop(0.55, 'rgba(2, 6, 23, 0.85)');
+    grad.addColorStop(1, 'rgba(2, 6, 23, 0.98)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Borda interna sutil roxa
+    ctx.strokeStyle = 'rgba(168, 85, 247, 0.45)';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+    // Badge CJX no canto superior direito
+    ctx.fillStyle = 'rgba(139, 92, 246, 0.25)';
+    ctx.beginPath();
+    ctx.roundRect(canvas.width - 170, 130, 120, 54, 14);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(168, 85, 247, 0.6)';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = '#c084fc';
+    ctx.font = 'bold 28px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('CJX', canvas.width - 110, 167);
+
+    // Nome e Cargo na base
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 64px sans-serif';
+    ctx.fillText('Caio Juan', 56, canvas.height - 155);
+
+    ctx.fillStyle = '#a855f7';
+    ctx.font = '600 36px sans-serif';
+    ctx.fillText('Desenvolvedor Web', 56, canvas.height - 100);
+
+    // Linha decorativa roxa
+    ctx.fillStyle = '#8b5cf6';
+    ctx.fillRect(56, canvas.height - 70, 110, 8);
+  } else {
+    // === VERSO: Fundo Padrão Escuro + Habilidades com Ícones Circulares e Fontes Maiores ===
+    const bgGrad = ctx.createRadialGradient(
+      canvas.width / 2,
+      canvas.height * 0.48,
+      40,
+      canvas.width / 2,
+      canvas.height / 2,
+      canvas.height * 0.78
+    );
+    bgGrad.addColorStop(0, 'rgba(139, 92, 246, 0.16)');
+    bgGrad.addColorStop(1, 'rgba(2, 6, 23, 0)');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Borda interna sutil roxa
+    ctx.strokeStyle = 'rgba(168, 85, 247, 0.42)';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+    // Cabeçalho do Verso (abaixo do furo do cordão)
+    const padX = 58;
+    const maxW = canvas.width - padX * 2;
+    let cursorY = 180;
+
+    // Badge CJX + Título Principal Maior
+    ctx.fillStyle = 'rgba(139, 92, 246, 0.25)';
+    ctx.beginPath();
+    ctx.roundRect(padX, cursorY - 44, 120, 58, 14);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(168, 85, 247, 0.65)';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = '#c084fc';
+    ctx.font = 'bold 30px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('CJX', padX + 60, cursorY - 5);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 42px sans-serif';
+    ctx.fillText('HABILIDADES TÉCNICAS', padX + 142, cursorY - 2);
+
+    cursorY += 48;
+    ctx.fillStyle = 'rgba(168, 85, 247, 0.4)';
+    ctx.fillRect(padX, cursorY, maxW, 3);
+    cursorY += 82;
+
+    // Categorias de Habilidades com Ícones Circulados e Tipografia Ampliada
+    const skillGroups = [
+      {
+        icon: 'code',
+        title: 'Desenvolvimento & Linguagens',
+        items: 'Java, JavaScript, HTML5, CSS3, Antigravity.'
+      },
+      {
+        icon: 'network',
+        title: 'Infraestrutura & Suporte',
+        items: 'Cisco Packet Tracer, Redes de computadores, Redes industriais.'
+      },
+      {
+        icon: 'tools',
+        title: 'Ferramentas & Softwares',
+        items: 'VS Code, IntelliJ IDEA, Git, GitHub, Figma.'
+      }
+    ];
+
+    skillGroups.forEach((group, idx) => {
+      const iconCenterX = padX + 34;
+      const iconCenterY = cursorY - 12;
+      const textStartX = padX + 88;
+
+      // Ícone circulado do tópico
+      drawTopicBadge(ctx, iconCenterX, iconCenterY, group.icon);
+
+      // Título da categoria
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#c084fc';
+      ctx.font = 'bold 38px sans-serif';
+      ctx.fillText(group.title, textStartX, cursorY);
+      cursorY += 56;
+
+      // Lista de tecnologias com fonte maior e quebra automática
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = '500 35px sans-serif';
+      cursorY = drawWrappedText(ctx, group.items, textStartX, cursorY, maxW - 88, 48);
+
+      // Separador entre blocos
+      if (idx < skillGroups.length - 1) {
+        cursorY += 28;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+        ctx.fillRect(padX, cursorY, maxW, 2);
+        cursorY += 72;
+      }
+    });
+
+    // Rodapé do Verso
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 28px sans-serif';
+    ctx.fillText('PORTFÓLIO 2026 • SALVADOR - BA', canvas.width / 2, canvas.height - 62);
+  }
 };
 
 const paintStrap = (canvas, image, color) => {
@@ -700,10 +949,10 @@ const stepSimulation = (sim, dt, physics, time) => {
 };
 
 const Lanyard = ({
-  frontImage = 'imagens\hero.jpeg',
-  backImage = '/imagens/hero.jpeg',
+  frontImage = '/imagens/hero.jpeg',
+  backImage,
   imageFit = 'cover',
-  cardColor = '#ffffff',
+  cardColor = '#020617',
   orientation = 'portrait',
   finish = 'glossy',
   cornerRadius = 0.3,
@@ -884,7 +1133,7 @@ const Lanyard = ({
 
     const paintFaces = () => {
       const s = settingsRef.current;
-      const color = parseColor(s.cardColor, [1, 1, 1]);
+      const color = parseColor(s.cardColor, [0.008, 0.024, 0.09]);
       const width = FACE_WIDTH;
       const height = Math.round((FACE_WIDTH * layout.height) / layout.width);
       if (frontCanvas.width !== width || frontCanvas.height !== height) {
@@ -895,8 +1144,8 @@ const Lanyard = ({
         frontTexture.dispose();
         backTexture.dispose();
       }
-      paintFace(frontCanvas, images.front, color, s.imageFit);
-      paintFace(backCanvas, images.back || images.front, color, s.imageFit);
+      paintFace(frontCanvas, images.front, color, s.imageFit, false);
+      paintFace(backCanvas, null, color, s.imageFit, true);
       frontTexture.needsUpdate = true;
       backTexture.needsUpdate = true;
       start();
@@ -991,7 +1240,7 @@ const Lanyard = ({
       if (s.strapColor !== applied.strapColor) repaintStrap();
 
       const finish = FINISHES[s.finish] || FINISHES.glossy;
-      const card = parseColor(s.cardColor, [1, 1, 1]);
+      const card = parseColor(s.cardColor, [0.008, 0.024, 0.09]);
       [frontMaterial, backMaterial].forEach(material => {
         material.roughness = finish.roughness;
         material.metalness = finish.metalness;
@@ -1103,7 +1352,7 @@ const Lanyard = ({
       cardGroup.position.copy(sim.body.position);
       cardGroup.quaternion.copy(sim.body.quaternion);
       updateBand();
-      scene.background = null; // <- Adiciona esta linha aqui!
+      scene.background = null;
       renderer.render(scene, camera);
     };
 

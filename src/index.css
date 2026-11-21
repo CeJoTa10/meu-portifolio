@@ -2,65 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-
-  :root,
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 263.4 70% 50.4%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 263.4 70% 50.4%;
-    --radius: 0.75rem;
-  }
-
-  * {
-    @apply border-border;
-  }
-
-  html,
-  body {
-    background-color: #020617;
-    color: #f8fafc;
-    min-height: 100vh;
-  }
-
-  #root {
-    background-color: #020617;
-    min-height: 100vh;
-    width: 100%;
-  }
+/* === EFEITO LIQUID GLASS === */
+.liquid-glass {
+  position: relative;
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(139, 92, 246, 0.05) 45%,
+      rgba(15, 23, 42, 0.45) 100%);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    /* Reflexo especular superior (borda de vidro) */
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.35),
+    /* Brilho interno roxo suave */
+    inset 0 0 24px 0 rgba(168, 85, 247, 0.08),
+    /* Sombra externa profunda */
+    0 20px 40px -15px rgba(2, 6, 23, 0.75);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
-@layer utilities {
-  .liquid-glass {
-    @apply bg-slate-900/40 backdrop-blur-md md:backdrop-blur-lg border border-white/10 shadow-xl shadow-black/20;
-  }
-
-  .liquid-glass-card {
-    @apply bg-slate-900/40 backdrop-blur-md md:backdrop-blur-lg border border-white/10 shadow-xl shadow-black/20 transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/40 hover:shadow-2xl hover:shadow-purple-500/10;
-  }
-
-  .neon-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400;
-  }
+/* Camada de brilho líquido dinâmico que segue o cursor */
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+      rgba(192, 132, 252, 0.22),
+      rgba(255, 255, 255, 0.06) 35%,
+      transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
 }
 
-/* Garante transparência nativa nos canvas de fundo */
-section#hero canvas {
-  background-color: transparent !important;
+/* Reflexo diagonal de luz na superfície do vidro */
+.liquid-glass::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 220%;
+  height: 200%;
+  pointer-events: none;
+  background: linear-gradient(115deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.07) 48%,
+      rgba(255, 255, 255, 0.14) 50%,
+      rgba(255, 255, 255, 0.04) 52%,
+      transparent 65%);
+  transform: translateX(-25%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.liquid-glass:hover {
+  border-color: rgba(192, 132, 252, 0.42);
+  box-shadow:
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.5),
+    inset 0 0 32px 0 rgba(168, 85, 247, 0.16),
+    0 24px 48px -12px rgba(139, 92, 246, 0.25);
+}
+
+.liquid-glass:hover::before {
+  opacity: 1;
+}
+
+.liquid-glass:hover::after {
+  transform: translateX(25%);
+}
+
+/* Garante que o conteúdo interno fique acima dos reflexos */
+.liquid-glass>* {
+  position: relative;
+  z-index: 2;
 }

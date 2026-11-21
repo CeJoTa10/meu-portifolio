@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import Dither from "@/components/Dither";
 import Lanyard from "@/components/Lanyard";
-import heroImg from "@/assets/hero.png";
+import LiquidCard from "@/components/LiquidCard";
+import heroImg from "@/assets/hero.jpeg";
 import {
   Download,
   Menu,
@@ -19,7 +20,6 @@ import {
   Server,
   GitBranch,
   Mail,
-  Sparkles,
 } from "lucide-react";
 
 export default function App() {
@@ -103,8 +103,8 @@ export default function App() {
       {/* Navbar com Liquid Glass */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-          ? "py-3 bg-slate-950/85 backdrop-blur-xl border-b border-white/10 shadow-2xl shadow-black/40"
-          : "py-5 bg-transparent"
+            ? "py-3 bg-slate-950/85 backdrop-blur-xl border-b border-white/10 shadow-2xl shadow-black/40"
+            : "py-5 bg-transparent"
           }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -128,8 +128,8 @@ export default function App() {
                     key={item.id}
                     href={item.href}
                     className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${isActive
-                      ? "bg-purple-600 text-white shadow-md shadow-purple-600/40"
-                      : "text-slate-300 hover:text-white hover:bg-white/10"
+                        ? "bg-purple-600 text-white shadow-md shadow-purple-600/40"
+                        : "text-slate-300 hover:text-white hover:bg-white/10"
                       }`}
                   >
                     {item.label}
@@ -141,7 +141,8 @@ export default function App() {
             {/* Botão Baixar CV */}
             <div className="hidden md:flex items-center">
               <a
-                href="#cv"
+                href="/Caio Juan.pdf"
+                download="Caio-Juan-Curriculo.pdf"
                 className="px-5 py-2.5 rounded-full text-sm font-semibold text-purple-300 bg-slate-900/40 backdrop-blur-md border border-white/10 hover:bg-purple-600 hover:text-white hover:border-purple-500 transition-all duration-300 flex items-center gap-2 shadow-lg shadow-black/20 hover:shadow-purple-600/30 hover:scale-105"
               >
                 <Download className="w-4 h-4" />
@@ -163,21 +164,25 @@ export default function App() {
         {/* Mobile Menu Drawer */}
         {mobileMenuOpen && (
           <div className="md:hidden bg-slate-950/95 border-b border-white/10 backdrop-blur-2xl transition-all px-4 pt-4 pb-6 mt-3 space-y-2">
-            {navItems.map((item) => (
-              <a
-                key={item.id}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block px-4 py-3 rounded-xl text-base font-medium transition-all ${activeSection === item.id
-                  ? "bg-purple-600/30 text-purple-300 border border-purple-500/30"
-                  : "text-slate-300 hover:bg-white/10 hover:text-white"
-                  }`}
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`block px-4 py-3 rounded-xl text-base font-medium transition-all ${isActive
+                      ? "bg-purple-600/20 text-purple-300 border border-purple-500/30"
+                      : "text-slate-300 hover:text-white hover:bg-white/5"
+                    }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
             <a
-              href="#cv"
+              href="/Caio Juan.pdf"
+              download="Caio-Juan-Curriculo.pdf"
               onClick={() => setMobileMenuOpen(false)}
               className="block text-center px-4 py-3 rounded-xl text-base font-semibold text-purple-300 bg-slate-900/40 border border-white/10 hover:bg-purple-600 hover:text-white transition-all mt-4"
             >
@@ -192,8 +197,7 @@ export default function App() {
         id="hero"
         className="relative min-h-screen w-full flex items-center justify-center pt-28 pb-16 overflow-hidden bg-slate-950"
       >
-        {/* Fundo Animado com Dither 
-      {/* Fundo Animado com Dither em Escuro Nativo */}
+        {/* Fundo Animado com Dither em Escuro Nativo */}
         <div className="absolute inset-0 z-0 pointer-events-none bg-slate-950 overflow-hidden">
           <Dither
             waveSpeed={0.03}
@@ -203,28 +207,30 @@ export default function App() {
             pixelSize={2}
           />
         </div>
+
         {/* Luzes / Efeitos de Brilho Sutis de Fundo */}
         <div className="absolute top-1/4 -left-28 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-1/4 right-0 w-[400px] h-[400px] bg-indigo-600/15 rounded-full blur-[100px] pointer-events-none" />
 
-        {/* Camada do Canvas 3D do Lanyard - Ocupa todo o Hero (inset-0) com bg-transparent */}
-        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-transparent">
+        {/* Camada do Canvas 3D do Lanyard - Interativo no Hero */}
+        <div className="absolute inset-0 z-10 pointer-events-auto overflow-hidden bg-transparent">
           <Lanyard
             frontImage={heroImg}
             backImage={heroImg}
-            cardColor="#0a0f1d"
+            imageFit="cover"
+            cardColor="#020617"
             strapColor="#8b5cf6"
             finish="glossy"
-            size={0.50}
+            size={0.5}
             strapLength={0.46}
             anchor="right"
             interactive={true}
-            className="w-full h-full pointer-events-none bg-transparent"
+            className="w-full h-full pointer-events-auto bg-transparent"
           />
         </div>
 
-        {/* Conteúdo do Hero - Camada Superior (z-10) com botões e links totalmente clicáveis */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pointer-events-none">
+        {/* Conteúdo do Hero - Camada Superior (z-20) com botões e links totalmente clicáveis */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full pointer-events-none">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Coluna Esquerda: Apresentação e Botões */}
             <div className="lg:col-span-7 space-y-6 text-left pointer-events-auto">
@@ -263,24 +269,23 @@ export default function App() {
 
               {/* Destaques rápidos em cards Liquid Glass */}
               <div className="grid grid-cols-3 gap-3 pt-4 max-w-lg">
-                <div className="bg-slate-900/40 backdrop-blur-md border border-white/10 shadow-lg rounded-xl p-3 text-center">
+                <LiquidCard className="rounded-xl p-3 text-center hover:-translate-y-1">
                   <div className="text-xl sm:text-2xl font-bold text-purple-400">+3</div>
-                  <div className="text-xs text-slate-400">Anos Exp.</div>
-                </div>
-                <div className="bg-slate-900/40 backdrop-blur-md border border-white/10 shadow-lg rounded-xl p-3 text-center">
+                  <div className="text-xs text-slate-300">Anos Exp.</div>
+                </LiquidCard>
+                <LiquidCard className="rounded-xl p-3 text-center hover:-translate-y-1">
                   <div className="text-xl sm:text-2xl font-bold text-purple-400">100%</div>
-                  <div className="text-xs text-slate-400">Responsivo</div>
-                </div>
-                <div className="bg-slate-900/40 backdrop-blur-md border border-white/10 shadow-lg rounded-xl p-3 text-center">
+                  <div className="text-xs text-slate-300">Responsivo</div>
+                </LiquidCard>
+                <LiquidCard className="rounded-xl p-3 text-center hover:-translate-y-1">
                   <div className="text-xl sm:text-2xl font-bold text-purple-400">3D/Web</div>
-                  <div className="text-xs text-slate-400">Interativo</div>
-                </div>
+                  <div className="text-xs text-slate-300">Interativo</div>
+                </LiquidCard>
               </div>
             </div>
 
-            {/* Coluna Direita: Espaço reservado para o Lanyard no Desktop e dica flutuante */}
-            <div className="lg:col-span-5 h-[380px] sm:h-[460px] lg:h-[560px] pointer-events-none flex flex-col justify-end items-center pb-2">
-            </div>
+            {/* Coluna Direita: Espaço reservado para o Lanyard no Desktop */}
+            <div className="lg:col-span-5 h-[380px] sm:h-[460px] lg:h-[560px] pointer-events-none flex flex-col justify-end items-center pb-2"></div>
           </div>
         </div>
       </section>
@@ -289,15 +294,15 @@ export default function App() {
       <section id="sobre" className="py-24 relative bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Imagem / Ilustração */}
+            {/* Imagem / Ilustração em moldura Liquid Glass */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl overflow-hidden bg-slate-900/40 backdrop-blur-md border border-white/10 p-2 shadow-2xl">
+              <LiquidCard className="rounded-3xl p-2.5">
                 <img
                   src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800"
                   alt="Workspace de Desenvolvimento"
                   className="rounded-2xl w-full h-[340px] object-cover"
                 />
-              </div>
+              </LiquidCard>
             </div>
 
             {/* Conteúdo & Cards Liquid Glass */}
@@ -317,23 +322,29 @@ export default function App() {
 
               {/* Cards com Liquid Glass */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                <div className="bg-slate-900/40 backdrop-blur-md border border-white/10 shadow-lg shadow-black/20 hover:shadow-purple-500/20 hover:border-purple-500/40 hover:-translate-y-1 transition-all duration-300 rounded-2xl p-5">
+                <LiquidCard className="rounded-2xl p-5 hover:-translate-y-1">
                   <Code2 className="w-8 h-8 text-purple-400 mb-2" />
                   <h3 className="font-bold text-white text-base">Desenvolvimento Web</h3>
-                  <p className="text-slate-300 text-xs mt-1">Interfaces modernas, fluidas e performáticas.</p>
-                </div>
+                  <p className="text-slate-300 text-xs mt-1">
+                    Interfaces modernas, fluidas e performáticas.
+                  </p>
+                </LiquidCard>
 
-                <div className="bg-slate-900/40 backdrop-blur-md border border-white/10 shadow-lg shadow-black/20 hover:shadow-purple-500/20 hover:border-purple-500/40 hover:-translate-y-1 transition-all duration-300 rounded-2xl p-5">
+                <LiquidCard className="rounded-2xl p-5 hover:-translate-y-1">
                   <Lightbulb className="w-8 h-8 text-purple-400 mb-2" />
                   <h3 className="font-bold text-white text-base">Soluções Criativas</h3>
-                  <p className="text-slate-300 text-xs mt-1">Design centrado no usuário com UX intuitiva.</p>
-                </div>
+                  <p className="text-slate-300 text-xs mt-1">
+                    Design centrado no usuário com UX intuitiva.
+                  </p>
+                </LiquidCard>
 
-                <div className="bg-slate-900/40 backdrop-blur-md border border-white/10 shadow-lg shadow-black/20 hover:shadow-purple-500/20 hover:border-purple-500/40 hover:-translate-y-1 transition-all duration-300 rounded-2xl p-5">
+                <LiquidCard className="rounded-2xl p-5 hover:-translate-y-1">
                   <Rocket className="w-8 h-8 text-purple-400 mb-2" />
                   <h3 className="font-bold text-white text-base">Aprendizado Contínuo</h3>
-                  <p className="text-slate-300 text-xs mt-1">Constante atualização com novas tecnologias e 3D.</p>
-                </div>
+                  <p className="text-slate-300 text-xs mt-1">
+                    Constante atualização com novas tecnologias e 3D.
+                  </p>
+                </LiquidCard>
               </div>
             </div>
           </div>
@@ -365,13 +376,13 @@ export default function App() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {projects.map((project, index) => (
-              <div
+              <LiquidCard
                 key={index}
-                className="group bg-slate-900/40 backdrop-blur-md border border-white/10 shadow-lg shadow-black/20 hover:shadow-purple-500/20 hover:border-purple-500/40 hover:-translate-y-1.5 transition-all duration-300 rounded-2xl overflow-hidden flex flex-col justify-between"
+                className="group rounded-2xl hover:-translate-y-1.5 flex flex-col justify-between"
               >
                 <div>
                   <div className="p-3">
-                    <div className="rounded-xl overflow-hidden h-48 bg-slate-900 relative">
+                    <div className="rounded-xl overflow-hidden h-48 bg-slate-900/80 relative">
                       <img
                         src={project.image}
                         alt={project.title}
@@ -406,7 +417,7 @@ export default function App() {
                     <ArrowUpRight className="w-5 h-5" />
                   </a>
                 </div>
-              </div>
+              </LiquidCard>
             ))}
           </div>
         </div>
@@ -426,16 +437,16 @@ export default function App() {
             {skills.map((skill, index) => {
               const Icon = skill.icon;
               return (
-                <div
+                <LiquidCard
                   key={index}
-                  className="bg-slate-900/40 backdrop-blur-md border border-white/10 shadow-lg shadow-black/20 hover:shadow-purple-500/20 hover:border-purple-500/40 hover:-translate-y-1 transition-all duration-300 rounded-2xl p-5 flex flex-col items-center justify-center text-center group"
+                  className="rounded-2xl p-5 flex flex-col items-center justify-center text-center group hover:-translate-y-1"
                 >
                   <div className="w-12 h-12 rounded-xl bg-purple-600/20 border border-purple-500/30 flex items-center justify-center mb-3 group-hover:bg-purple-600/30 group-hover:scale-110 transition-all">
                     <Icon className="w-6 h-6 text-purple-400" />
                   </div>
                   <span className="font-semibold text-white text-sm">{skill.name}</span>
-                  <span className="text-[11px] text-slate-400 mt-1">{skill.desc}</span>
-                </div>
+                  <span className="text-[11px] text-slate-300 mt-1">{skill.desc}</span>
+                </LiquidCard>
               );
             })}
           </div>
@@ -445,7 +456,7 @@ export default function App() {
       {/* Seção Contato (#contato) com Banner Liquid Glass */}
       <section id="contato" className="py-24 relative bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-slate-900/40 backdrop-blur-md border border-white/10 rounded-3xl p-8 sm:p-12 relative overflow-hidden shadow-2xl">
+          <LiquidCard className="rounded-3xl p-8 sm:p-12">
             <div className="absolute right-0 bottom-0 w-72 h-72 bg-purple-600/20 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
@@ -471,7 +482,7 @@ export default function App() {
                 Entrar em contato
               </a>
             </div>
-          </div>
+          </LiquidCard>
         </div>
       </section>
 
