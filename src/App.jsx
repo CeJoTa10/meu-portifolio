@@ -61,31 +61,40 @@ export default function App() {
 
   const projects = [
     {
-      title: "Dashboard Financeiro",
+      title: "Fin Control",
       description:
         "Painel interativo para monitoramento financeiro pessoal em tempo real, visualização de métricas e fluxo de caixa.",
       tags: ["React", "Tailwind CSS", "Recharts"],
       image:
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=700",
-      link: "#",
+        "imagens/Captura de tela 2026-12-07 220234.jpg",
+      link: "https://fin-control-lyart.vercel.app/",
     },
     {
-      title: "Landing Page Viagens",
+      title: "Prime Imoveis",
       description:
-        "Experiência digital inspiradora para exploração de roteiros turísticos com design ultra-responsivo e navegação fluida.",
+        "Landing Page para realizar vendas ou aluguel de imoveis, ideal para corretores autonomos",
       tags: ["Next.js", "Tailwind CSS", "Framer Motion"],
       image:
-        "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&q=80&w=700",
-      link: "#",
+        "imagens/Captura de tela 2026-12-07 221337.jpg",
+      link: "https://prime-imoveis-six.vercel.app/",
     },
     {
-      title: "E-commerce Tech",
+      title: "Marquei App",
       description:
-        "Loja virtual moderna de periféricos com catálogo de produtos, filtros em tempo real e fluxo de checkout intuitivo.",
+        "Aplicação para gerenciamento de agendamentos de serviços diversos, para clientes e prestadores de serviços.",
       tags: ["React", "Node.js", "Stripe"],
       image:
-        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=700",
-      link: "#",
+        "imagens/Captura de tela 2026-12-07 221300.jpg",
+      link: "https://www.marqueiapp.online/",
+    },
+        {
+      title: "SBN",
+      description:
+        "Site de apresentacao de um grupo de corrida",
+      tags: ["React", "Node.js", "Stripe"],
+      image:
+        "imagens/Captura de tela 2026-12-07 221947.jpg",
+      link: "https://sbn-seven.vercel.app/",
     },
   ];
 
@@ -364,7 +373,7 @@ export default function App() {
               <p className="text-slate-400 mt-2">Confira alguns dos meus trabalhos mais recentes.</p>
             </div>
             <a
-              href="https://github.com"
+              href="https://github.com/CeJoTa10"
               target="_blank"
               rel="noreferrer"
               className="mt-4 md:mt-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900/40 backdrop-blur-md border border-white/10 text-purple-300 hover:text-white hover:border-purple-500/50 transition-all text-sm font-medium shadow-lg hover:scale-105"
