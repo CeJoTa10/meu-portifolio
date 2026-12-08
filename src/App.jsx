@@ -66,7 +66,7 @@ export default function App() {
         "Painel interativo para monitoramento financeiro pessoal em tempo real, visualização de métricas e fluxo de caixa.",
       tags: ["React", "Tailwind CSS", "Recharts"],
       image:
-        "imagens/Captura de tela 2026-12-07 220234.jpg",
+        "public/imagens/FINCONTROL.jpg",
       link: "https://fin-control-lyart.vercel.app/",
     },
     {
@@ -84,7 +84,7 @@ export default function App() {
         "Aplicação para gerenciamento de agendamentos de serviços diversos, para clientes e prestadores de serviços.",
       tags: ["React", "Node.js", "Stripe"],
       image:
-        "imagens/Captura de tela 2026-12-07 221300.jpg",
+        "public/imagens/MARQUEIAPP.JPG",
       link: "https://www.marqueiapp.online/",
     },
         {
@@ -93,7 +93,7 @@ export default function App() {
         "Site de apresentacao de um grupo de corrida",
       tags: ["React", "Node.js", "Stripe"],
       image:
-        "C:\Users\CaioJ\Desktop\PROJETOS\meu-portifolio\imagens\Captura de tela 2026-12-07 221947.jpg",
+        "public/imagens/SBN.jpg",
       link: "https://sbn-seven.vercel.app/",
     },
   ];
