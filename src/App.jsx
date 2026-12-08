@@ -59,14 +59,13 @@ export default function App() {
     { label: "Contato", href: "#contato", id: "contato" },
   ];
 
-  const projects = [
+ const projects = [
     {
       title: "Fin Control",
       description:
         "Painel interativo para monitoramento financeiro pessoal em tempo real, visualização de métricas e fluxo de caixa.",
       tags: ["React", "Tailwind CSS", "Recharts"],
-      image:
-        "/public/FINCONTROL.jpg",
+      image: "/FINCONTROL.jpg",
       link: "https://fin-control-lyart.vercel.app/",
     },
     {
@@ -74,8 +73,7 @@ export default function App() {
       description:
         "Landing Page para realizar vendas ou aluguel de imoveis, ideal para corretores autonomos",
       tags: ["Next.js", "Tailwind CSS", "Framer Motion"],
-      image:
-        "/public/PRIMEIMOVEIS.jpg",
+      image: "/PRIMEIMOVEIS.jpg",
       link: "https://prime-imoveis-six.vercel.app/",
     },
     {
@@ -83,8 +81,7 @@ export default function App() {
       description:
         "Aplicação para gerenciamento de agendamentos de serviços diversos, para clientes e prestadores de serviços.",
       tags: ["React", "Node.js", "Stripe"],
-      image:
-        "/public/MARQUEIAPP.JPG",
+      image: "/MARQUEIAPP.JPG",
       link: "https://www.marqueiapp.online/",
     },
     {
@@ -92,8 +89,7 @@ export default function App() {
       description:
         "Site de apresentacao de um grupo de corrida",
       tags: ["React", "Node.js", "Stripe"],
-      image:
-        "/public/SBN.jpg",
+      image: "/SBN.jpg",
       link: "https://sbn-seven.vercel.app/",
     },
   ];
