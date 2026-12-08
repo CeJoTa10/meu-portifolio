@@ -103,8 +103,8 @@ export default function App() {
       {/* Navbar com Liquid Glass */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-            ? "py-3 bg-slate-950/85 backdrop-blur-xl border-b border-white/10 shadow-2xl shadow-black/40"
-            : "py-5 bg-transparent"
+          ? "py-3 bg-slate-950/85 backdrop-blur-xl border-b border-white/10 shadow-2xl shadow-black/40"
+          : "py-5 bg-transparent"
           }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -112,7 +112,7 @@ export default function App() {
             {/* Logo */}
             <a href="#hero" className="flex items-center gap-3 group">
               <div className="w-10 h-10 rounded-xl bg-purple-600/20 border border-purple-500/40 flex items-center justify-center font-bold text-lg text-purple-400 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300 shadow-lg shadow-purple-900/30">
-                CJX
+                CJ
               </div>
               <span className="font-bold text-lg tracking-tight text-white group-hover:text-purple-400 transition-colors">
                 Portfólio
@@ -128,8 +128,8 @@ export default function App() {
                     key={item.id}
                     href={item.href}
                     className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${isActive
-                        ? "bg-purple-600 text-white shadow-md shadow-purple-600/40"
-                        : "text-slate-300 hover:text-white hover:bg-white/10"
+                      ? "bg-purple-600 text-white shadow-md shadow-purple-600/40"
+                      : "text-slate-300 hover:text-white hover:bg-white/10"
                       }`}
                   >
                     {item.label}
@@ -172,8 +172,8 @@ export default function App() {
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`block px-4 py-3 rounded-xl text-base font-medium transition-all ${isActive
-                      ? "bg-purple-600/20 text-purple-300 border border-purple-500/30"
-                      : "text-slate-300 hover:text-white hover:bg-white/5"
+                    ? "bg-purple-600/20 text-purple-300 border border-purple-500/30"
+                    : "text-slate-300 hover:text-white hover:bg-white/5"
                     }`}
                 >
                   {item.label}
@@ -241,7 +241,7 @@ export default function App() {
 
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight">
                 Caio Juan <br />
-                <span className="neon-text">Desenvolvedor Web</span>
+                <span className="neon-text">Desenvolvedor de Software</span>
               </h1>
 
               <p className="text-lg sm:text-xl text-slate-300 max-w-2xl leading-relaxed">
@@ -324,7 +324,7 @@ export default function App() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                 <LiquidCard className="rounded-2xl p-5 hover:-translate-y-1">
                   <Code2 className="w-8 h-8 text-purple-400 mb-2" />
-                  <h3 className="font-bold text-white text-base">Desenvolvimento Web</h3>
+                  <h3 className="font-bold text-white text-base">Desenvolvimento de Software</h3>
                   <p className="text-slate-300 text-xs mt-1">
                     Interfaces modernas, fluidas e performáticas.
                   </p>
@@ -457,9 +457,10 @@ export default function App() {
       <section id="contato" className="py-24 relative bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <LiquidCard className="rounded-3xl p-8 sm:p-12">
-            <div className="absolute right-0 bottom-0 w-72 h-72 bg-purple-600/20 rounded-full blur-3xl pointer-events-none" />
+            {/* Brilho decorativo no fundo sem bloquear cliques */}
+            <div className="absolute right-0 bottom-0 w-72 h-72 bg-purple-600/20 rounded-full blur-3xl pointer-events-none z-0" />
 
-            <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div className="relative z-20 flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="flex items-center gap-6">
                 <div className="w-16 h-16 rounded-2xl bg-purple-600/20 border border-purple-500/40 flex items-center justify-center text-purple-400 shrink-0 shadow-lg">
                   <Mail className="w-8 h-8" />
@@ -475,8 +476,13 @@ export default function App() {
               </div>
 
               <a
-                href="mailto:caiojuan.lima@ucsal.edu.br"
-                className="px-8 py-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold transition-all duration-300 shadow-lg shadow-purple-600/30 hover:scale-105 shrink-0 flex items-center gap-2"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=caiojuan.lima@ucsal.edu.br&su=Contato%20via%20Portf%C3%B3lio&body=Ol%C3%A1%20Caio%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre..."
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  e.stopPropagation();
+                }}
+                className="relative z-30 cursor-pointer px-8 py-4 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold transition-all duration-300 shadow-lg shadow-purple-600/30 hover:scale-105 shrink-0 flex items-center gap-2"
               >
                 <Send className="w-5 h-5" />
                 Entrar em contato
@@ -498,7 +504,7 @@ export default function App() {
           {/* Social Links com SVGs Inline */}
           <div className="flex items-center gap-3 text-slate-400">
             <a
-              href="https://github.com"
+              href="https://github.com/CeJoTa10"
               target="_blank"
               rel="noreferrer"
               className="p-2 rounded-lg hover:text-purple-400 hover:bg-white/10 transition-all"
@@ -509,7 +515,7 @@ export default function App() {
               </svg>
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/caio-juan-dev-ti/"
               target="_blank"
               rel="noreferrer"
               className="p-2 rounded-lg hover:text-purple-400 hover:bg-white/10 transition-all"
@@ -520,7 +526,7 @@ export default function App() {
               </svg>
             </a>
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/eocjota_?jplx=d3BvYnVibTl4MXNh&utm_source=qr"
               target="_blank"
               rel="noreferrer"
               className="p-2 rounded-lg hover:text-purple-400 hover:bg-white/10 transition-all"
