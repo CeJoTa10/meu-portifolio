@@ -93,7 +93,7 @@ export default function App() {
         "Site de apresentacao de um grupo de corrida",
       tags: ["React", "Node.js", "Stripe"],
       image:
-        "imagens/Captura de tela 2026-12-07 221947.jpg",
+        "C:\Users\CaioJ\Desktop\PROJETOS\meu-portifolio\imagens\Captura de tela 2026-12-07 221947.jpg",
       link: "https://sbn-seven.vercel.app/",
     },
   ];
