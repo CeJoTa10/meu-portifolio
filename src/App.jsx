@@ -66,7 +66,7 @@ export default function App() {
         "Painel interativo para monitoramento financeiro pessoal em tempo real, visualização de métricas e fluxo de caixa.",
       tags: ["React", "Tailwind CSS", "Recharts"],
       image:
-        "public/imagens/FINCONTROL.jpg",
+        "public/FINCONTROL.jpg",
       link: "https://fin-control-lyart.vercel.app/",
     },
     {
@@ -75,7 +75,7 @@ export default function App() {
         "Landing Page para realizar vendas ou aluguel de imoveis, ideal para corretores autonomos",
       tags: ["Next.js", "Tailwind CSS", "Framer Motion"],
       image:
-        "imagens/Captura de tela 2026-12-07 221337.jpg",
+        "public/PRIMEIMOVEIS.jpg",
       link: "https://prime-imoveis-six.vercel.app/",
     },
     {
@@ -84,16 +84,16 @@ export default function App() {
         "Aplicação para gerenciamento de agendamentos de serviços diversos, para clientes e prestadores de serviços.",
       tags: ["React", "Node.js", "Stripe"],
       image:
-        "public/imagens/MARQUEIAPP.JPG",
+        "public/MARQUEIAPP.JPG",
       link: "https://www.marqueiapp.online/",
     },
-        {
+    {
       title: "SBN",
       description:
         "Site de apresentacao de um grupo de corrida",
       tags: ["React", "Node.js", "Stripe"],
       image:
-        "public/imagens/SBN.jpg",
+        "public/SBN.jpg",
       link: "https://sbn-seven.vercel.app/",
     },
   ];
